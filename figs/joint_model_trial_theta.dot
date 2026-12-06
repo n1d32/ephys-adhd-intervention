@@ -1,0 +1,55 @@
+// Trial-level theta / cell-level delta joint mediation model
+digraph joint_model_trial_theta {
+	node [fontname=Helvetica fontsize=11]
+	edge [fontname=Helvetica fontsize=10]
+	dpi=300 fontname=Helvetica fontsize=14 label="Trial-level theta -> cell-level delta mediation model" labelloc=t nodesep=0.35 rankdir=TB ranksep=0.7 splines=spline
+	subgraph cluster_cell {
+		color="#C9A227" fillcolor="#FBF6E9" fontname=Helvetica fontsize=11 label="cell c   (28 = 14 subjects x 2 interventions)" labeljust=r penwidth=1.0 style="rounded,dashed,filled"
+		intv [label=intv color="#555555" fillcolor="#F2F2F2" shape=box style=filled]
+		tmom2 [label=tmom2 color="#555555" fillcolor="#F2F2F2" shape=box style=filled]
+		inter [label="intv x tmom2" color="#555555" fillcolor="#F2F2F2" shape=box style=filled]
+		basal [label=basal color="#555555" fillcolor="#F2F2F2" shape=box style=filled]
+		eta_theta [label=<eta<SUB>theta</SUB>> color="#1E7A34" fillcolor="#E8F6EC" penwidth=1.4 shape=box style="filled,rounded"]
+		mu_delta [label=<mu<SUB>delta</SUB>> color="#A6192E" penwidth=1.2 shape=box style=rounded]
+		delta_z [label=<delta<SUB>z</SUB>> color="#A6192E" fillcolor="#EAF2F8" shape=ellipse style=filled]
+	}
+	subgraph cluster_trial {
+		color="#5B9BD5" fillcolor="#EAF2F8" fontname=Helvetica fontsize=11 label="trial i   (all GO trials, ~5,079)" labeljust=l penwidth=1.0 style="rounded,dashed,filled"
+		exp [label=<exp<SUB>z</SUB>> color="#555555" fillcolor="#F2F2F2" shape=box style=filled]
+		mu_theta [label=<mu<SUB>theta</SUB>> color="#1F4E79" penwidth=1.2 shape=box style=rounded]
+		theta_z [label=<theta<SUB>z</SUB>> color="#1F4E79" fillcolor="#EAF2F8" shape=ellipse style=filled]
+	}
+	subgraph cluster_subject {
+		color="#8E7CC3" fillcolor="#F4ECF7" fontname=Helvetica fontsize=11 label="subject j   (14)" labeljust=l penwidth=1.0 style="rounded,dashed,filled"
+		alpha_theta_subject [label=<alpha<SUB>theta, j</SUB>> color="#666666" fillcolor="#FFFFFF" shape=ellipse style=filled]
+		a_exp_subject [label=<a<SUB>exp, j</SUB>> color="#666666" fillcolor="#FFFFFF" shape=ellipse style=filled]
+		alpha_delta_subject [label=<alpha<SUB>delta, j</SUB>> color="#666666" fillcolor="#FFFFFF" shape=ellipse style=filled]
+	}
+	intv -> eta_theta [label=<a<SUB>intv</SUB>> color="#1F4E79"]
+	tmom2 -> eta_theta [label=<a<SUB>tmom</SUB>> color="#1F4E79"]
+	inter -> eta_theta [label=<a<SUB>inter</SUB>> color="#1F4E79"]
+	basal -> eta_theta [label=<a<SUB>basal</SUB>> color="#1F4E79"]
+	alpha_theta_subject -> eta_theta [label=1 color="#666666"]
+	eta_theta -> mu_theta [label=<eta<SUB>theta[cell]</SUB>> color="#1F4E79"]
+	exp -> mu_theta [label=<a<SUB>exp, j</SUB>> color="#1F4E79"]
+	a_exp_subject -> exp [label=slope color="#666666" fontsize=9 style=dotted]
+	mu_theta -> theta_z [label=<sigma<SUB>trial</SUB>> color="#444444" style=dashed]
+	eta_theta -> mu_delta [label=<b<SUB>theta</SUB>> color="#1E7A34" penwidth=2.2]
+	intv -> mu_delta [label=<c<SUB>intv</SUB>> color="#A6192E"]
+	tmom2 -> mu_delta [label=<c<SUB>tmom</SUB>> color="#A6192E"]
+	inter -> mu_delta [label=<c<SUB>inter</SUB>> color="#A6192E"]
+	basal -> mu_delta [label=<c<SUB>basal</SUB>> color="#A6192E"]
+	alpha_delta_subject -> mu_delta [label=1 color="#666666"]
+	mu_delta -> delta_z [label=<sigma<SUB>delta</SUB>> color="#444444" style=dashed]
+	derived [label=<<B>Derived effects</B><BR/>indirect<SUB>intv</SUB> = a<SUB>intv</SUB> x b<SUB>theta</SUB><BR/>total<SUB>intv</SUB> = a<SUB>intv</SUB> x b<SUB>theta</SUB> + c<SUB>intv</SUB>> color="#444444" shape=box style="rounded,dashed"]
+	note [label=<<I>delta depends on eta<SUB>theta</SUB> (latent cell-mean theta), not the observed theta<SUB>z</SUB></I>> fontsize=9 shape=plaintext]
+	legend [label=<<B>Legend</B><BR/><FONT COLOR="#1F4E79">blue</FONT> a-path (neural)<BR/><FONT COLOR="#1E7A34">green</FONT> b-path (mediation)<BR/><FONT COLOR="#A6192E">red</FONT> c-path (direct)<BR/><FONT COLOR="#666666">grey</FONT> subject random effects> fontsize=9 shape=plaintext]
+	{
+		rank=same
+		legend
+		note
+		derived
+	}
+	delta_z -> derived [style=invis]
+	derived -> note [style=invis]
+}

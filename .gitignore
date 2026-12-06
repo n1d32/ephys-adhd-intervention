@@ -1,0 +1,56 @@
+# ─── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+*.so
+*.dylib
+*.dll
+*#
+
+# ─── Virtual environment ────────────────────────────────
+.venv/
+venv/
+env/
+
+# ─── IDE / editors ──────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── Jupyter / notebooks ────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+
+# ─── Generated results (traces, summaries, …) ──────────
+results/joint/traces/
+results/behavior/traces/
+
+# ─── Data files (sensitive raw Excel / CSV) ────────────
+data/
+data.zip
+results/*_data.csv
+references/
+
+# ─── Run logs ───────────────────────────────────────────
+logs/
+
+# ─── Local archive of previous work (not part of this repo) ──
+old/
+
+# ─── Lock files & temp files ────────────────────────────
+*.lock
+.#*
+
+# ─── Latex files ────────────────────────────────────────
+*.out
+*.log
+*.aux
